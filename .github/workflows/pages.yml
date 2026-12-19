@@ -1,4 +1,5 @@
 name: Publish ClipFactory to GitHub Pages
+# Pages source configured by repository owner
 on:
   push:
     branches: [main]
