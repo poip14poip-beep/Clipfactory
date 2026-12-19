@@ -18,7 +18,7 @@ $('transcribe').addEventListener('click',async()=>{
  try{
  $('asrstatus').textContent='Загружаю FFmpeg для извлечения звука…';
  const {createFFmpeg,fetchFile}=FFmpeg;
- const ff=createFFmpeg({log:false,corePath:'https://cdn.jsdelivr.net/npm/@ffmpeg/core-st@0.11.1/dist/ffmpeg-core.js'});
+ const ff=createFFmpeg({log:false,mainName:'main',corePath:'https://cdn.jsdelivr.net/npm/@ffmpeg/core-st@0.11.1/dist/ffmpeg-core.js'});
  await ff.load();ff.FS('writeFile','asr-source',await fetchFile(src));
  const start=Math.max(0,Number($('start').value)||0),dur=Math.max(1,Math.min(180,Number($('duration').value)||30));
  $('asrstatus').textContent='Извлекаю аудио выбранного фрагмента…';
@@ -47,7 +47,7 @@ $('go').addEventListener('click',async()=>{
  const btn=$('go');btn.disabled=true;$('result').innerHTML='';
  try{
  status('Инициализация FFmpeg WebAssembly…');const {createFFmpeg,fetchFile}=FFmpeg;
- const ff=createFFmpeg({log:false,corePath:'https://cdn.jsdelivr.net/npm/@ffmpeg/core-st@0.11.1/dist/ffmpeg-core.js'});await ff.load();
+ const ff=createFFmpeg({log:false,mainName:'main',corePath:'https://cdn.jsdelivr.net/npm/@ffmpeg/core-st@0.11.1/dist/ffmpeg-core.js'});await ff.load();
  status('Читаю исходное видео…');ff.FS('writeFile','source.mp4',await fetchFile(src));
  const start=Math.max(0,Number($('start').value)||0),dur=Math.max(1,Math.min(180,Number($('duration').value)||30));
  let args=['-ss',String(start),'-i','source.mp4'];
